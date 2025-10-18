@@ -1,19 +1,15 @@
-# stable official Java runtime base image
-FROM openjdk:17-jdk-alpine
+ #env to load all
+FROM openjdk:17-jdk-alpine 
+#creating a dir where to copy from src to dest(filename)
+WORKDIR /app  	     
+#copying the source to copy   
+COPY src/ /app         
+#To compile the file
+RUN javac Main.java 
+#to run the file    
+CMD ["java", "Main"]   
+			
 
-# metadata
-LABEL maintainer="your-email@example.com"
-LABEL version="1.0"
-LABEL description="A simple Java application"
+#also CMD can be overwritten but ENTRYPOINT can't be 
 
-# working directory
-WORKDIR /app
-
-# Copy source code into the container
-COPY src/Main.java /app/Main.java
-
-# Compile the Java code
-RUN javac Main.java
-
-# Run the Java application when the container starts
-CMD ["java", "Main"]
+#low docker file> docker img> docker container
